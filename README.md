@@ -5,7 +5,7 @@ Ce projet provoque 15 pannes silencieuses et mesure quels contrôles les voient,
 
 ![Fichier livré deux fois : voyant vert, chiffre publié, vrai chiffre, écart, et les contrôles qui l'ont vu](docs/demo.png)
 
-**Démo** : `demo/index.html`, un seul fichier à ouvrir dans un navigateur.
+**Démo** : [à essayer en ligne](https://ao-qbykf8letw.vercel.app/#projet-pipeline), ou `demo/index.html`, un seul fichier à ouvrir dans un navigateur.
 
 Ce n'est pas un cas d'école : le jeu de données public utilisé ici contient lui-même la première panne. Ses deux onglets se recouvrent du 1er au 9 décembre 2010. Les additionner sans regarder compte 22 523 lignes deux fois, soit 377 488 £ de trop.
 
