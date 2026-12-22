@@ -1,0 +1,16 @@
+La licence MIT à la racine du dépôt couvre le code, pas ce dossier.
+
+ventes.parquet
+  « Online Retail II », Daqing Chen, UCI Machine Learning Repository.
+  https://doi.org/10.24432/C5CG6D
+  Licence Creative Commons Attribution 4.0 International (CC BY 4.0) :
+  https://creativecommons.org/licenses/by/4.0/legalcode.fr
+  Fichier modifié : la liste des modifications est dans SOURCE.md.
+  Les modifications sont publiées sous la même licence, CC BY 4.0.
+
+taux_gbp_eur.csv
+  Source : Banque centrale européenne, taux de change de référence de l'euro.
+  Taux inversés (euros pour une livre) et limités à la période étudiée.
+
+pays.csv
+  Fait pour ce projet, licence MIT.
