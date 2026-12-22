@@ -1,0 +1,3005 @@
+{
+ "periode": [
+  "2010-07-01",
+  "2011-11-30"
+ ],
+ "jours_evalues": 427,
+ "mois": 17,
+ "horizon": 7,
+ "budget_principal": 1.0,
+ "fausses_alertes_par_mois": {
+  "0.5": {
+   "classique": 0.06,
+   "reconciliation": 0.0,
+   "statistique_ca": 0.65,
+   "statistique": 0.65,
+   "ensemble": 0.71
+  },
+  "1.0": {
+   "classique": 0.06,
+   "reconciliation": 0.0,
+   "statistique_ca": 0.94,
+   "statistique": 1.29,
+   "ensemble": 1.35
+  },
+  "2.0": {
+   "classique": 0.06,
+   "reconciliation": 0.0,
+   "statistique_ca": 2.18,
+   "statistique": 1.94,
+   "ensemble": 1.94
+  },
+  "4.0": {
+   "classique": 0.06,
+   "reconciliation": 0.0,
+   "statistique_ca": 4.06,
+   "statistique": 3.53,
+   "ensemble": 3.53
+  }
+ },
+ "causes_fausses_alertes_classiques": {
+  "quantité dans les bornes": 1
+ },
+ "prevision_ca": {
+  "ecart_median": 0.28,
+  "intervalle_bas_median": -0.606,
+  "intervalle_haut_median": 1.535
+ },
+ "pannes": [
+  {
+   "panne": "doublon_reprise",
+   "tirages": 100,
+   "sans_effet": 0,
+   "ecart_ca": 1.0,
+   "ecart_export": 0.0,
+   "budgets": {
+    "0.5": {
+     "classique": {
+      "jour_meme": 1.0,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.963,
+       1.0
+      ],
+      "delai_median": 0.0
+     },
+     "reconciliation": {
+      "jour_meme": 1.0,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.963,
+       1.0
+      ],
+      "delai_median": 0.0
+     },
+     "statistique_ca": {
+      "jour_meme": 0.17,
+      "en_7_jours": 0.17,
+      "ic95": [
+       0.109,
+       0.255
+      ],
+      "delai_median": 0.0
+     },
+     "statistique": {
+      "jour_meme": 0.13,
+      "en_7_jours": 0.13,
+      "ic95": [
+       0.078,
+       0.21
+      ],
+      "delai_median": 0.0
+     },
+     "ensemble": {
+      "jour_meme": 1.0,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.963,
+       1.0
+      ],
+      "delai_median": 0.0
+     }
+    },
+    "1.0": {
+     "classique": {
+      "jour_meme": 1.0,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.963,
+       1.0
+      ],
+      "delai_median": 0.0
+     },
+     "reconciliation": {
+      "jour_meme": 1.0,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.963,
+       1.0
+      ],
+      "delai_median": 0.0
+     },
+     "statistique_ca": {
+      "jour_meme": 0.29,
+      "en_7_jours": 0.29,
+      "ic95": [
+       0.21,
+       0.385
+      ],
+      "delai_median": 0.0
+     },
+     "statistique": {
+      "jour_meme": 0.16,
+      "en_7_jours": 0.16,
+      "ic95": [
+       0.101,
+       0.244
+      ],
+      "delai_median": 0.0
+     },
+     "ensemble": {
+      "jour_meme": 1.0,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.963,
+       1.0
+      ],
+      "delai_median": 0.0
+     }
+    },
+    "2.0": {
+     "classique": {
+      "jour_meme": 1.0,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.963,
+       1.0
+      ],
+      "delai_median": 0.0
+     },
+     "reconciliation": {
+      "jour_meme": 1.0,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.963,
+       1.0
+      ],
+      "delai_median": 0.0
+     },
+     "statistique_ca": {
+      "jour_meme": 0.48,
+      "en_7_jours": 0.48,
+      "ic95": [
+       0.385,
+       0.577
+      ],
+      "delai_median": 0.0
+     },
+     "statistique": {
+      "jour_meme": 0.28,
+      "en_7_jours": 0.28,
+      "ic95": [
+       0.201,
+       0.375
+      ],
+      "delai_median": 0.0
+     },
+     "ensemble": {
+      "jour_meme": 1.0,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.963,
+       1.0
+      ],
+      "delai_median": 0.0
+     }
+    },
+    "4.0": {
+     "classique": {
+      "jour_meme": 1.0,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.963,
+       1.0
+      ],
+      "delai_median": 0.0
+     },
+     "reconciliation": {
+      "jour_meme": 1.0,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.963,
+       1.0
+      ],
+      "delai_median": 0.0
+     },
+     "statistique_ca": {
+      "jour_meme": 0.64,
+      "en_7_jours": 0.64,
+      "ic95": [
+       0.542,
+       0.727
+      ],
+      "delai_median": 0.0
+     },
+     "statistique": {
+      "jour_meme": 0.46,
+      "en_7_jours": 0.46,
+      "ic95": [
+       0.366,
+       0.557
+      ],
+      "delai_median": 0.0
+     },
+     "ensemble": {
+      "jour_meme": 1.0,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.963,
+       1.0
+      ],
+      "delai_median": 0.0
+     }
+    }
+   }
+  },
+  {
+   "panne": "commandes_rejouees",
+   "tirages": 100,
+   "sans_effet": 0,
+   "ecart_ca": 0.1528,
+   "ecart_export": -0.0025,
+   "budgets": {
+    "0.5": {
+     "classique": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "reconciliation": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "statistique_ca": {
+      "jour_meme": 0.03,
+      "en_7_jours": 0.03,
+      "ic95": [
+       0.01,
+       0.085
+      ],
+      "delai_median": 0.0
+     },
+     "statistique": {
+      "jour_meme": 0.02,
+      "en_7_jours": 0.02,
+      "ic95": [
+       0.006,
+       0.07
+      ],
+      "delai_median": 0.0
+     },
+     "ensemble": {
+      "jour_meme": 0.02,
+      "en_7_jours": 0.02,
+      "ic95": [
+       0.006,
+       0.07
+      ],
+      "delai_median": 0.0
+     }
+    },
+    "1.0": {
+     "classique": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "reconciliation": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "statistique_ca": {
+      "jour_meme": 0.04,
+      "en_7_jours": 0.04,
+      "ic95": [
+       0.016,
+       0.098
+      ],
+      "delai_median": 0.0
+     },
+     "statistique": {
+      "jour_meme": 0.03,
+      "en_7_jours": 0.03,
+      "ic95": [
+       0.01,
+       0.085
+      ],
+      "delai_median": 0.0
+     },
+     "ensemble": {
+      "jour_meme": 0.03,
+      "en_7_jours": 0.03,
+      "ic95": [
+       0.01,
+       0.085
+      ],
+      "delai_median": 0.0
+     }
+    },
+    "2.0": {
+     "classique": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "reconciliation": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "statistique_ca": {
+      "jour_meme": 0.03,
+      "en_7_jours": 0.03,
+      "ic95": [
+       0.01,
+       0.085
+      ],
+      "delai_median": 0.0
+     },
+     "statistique": {
+      "jour_meme": 0.04,
+      "en_7_jours": 0.04,
+      "ic95": [
+       0.016,
+       0.098
+      ],
+      "delai_median": 0.0
+     },
+     "ensemble": {
+      "jour_meme": 0.04,
+      "en_7_jours": 0.04,
+      "ic95": [
+       0.016,
+       0.098
+      ],
+      "delai_median": 0.0
+     }
+    },
+    "4.0": {
+     "classique": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "reconciliation": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "statistique_ca": {
+      "jour_meme": 0.09,
+      "en_7_jours": 0.09,
+      "ic95": [
+       0.048,
+       0.162
+      ],
+      "delai_median": 0.0
+     },
+     "statistique": {
+      "jour_meme": 0.03,
+      "en_7_jours": 0.03,
+      "ic95": [
+       0.01,
+       0.085
+      ],
+      "delai_median": 0.0
+     },
+     "ensemble": {
+      "jour_meme": 0.03,
+      "en_7_jours": 0.03,
+      "ic95": [
+       0.01,
+       0.085
+      ],
+      "delai_median": 0.0
+     }
+    }
+   }
+  },
+  {
+   "panne": "transfert_coupe",
+   "tirages": 100,
+   "sans_effet": 0,
+   "ecart_ca": -0.2475,
+   "ecart_export": 0.004,
+   "budgets": {
+    "0.5": {
+     "classique": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "reconciliation": {
+      "jour_meme": 1.0,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.963,
+       1.0
+      ],
+      "delai_median": 0.0
+     },
+     "statistique_ca": {
+      "jour_meme": 0.04,
+      "en_7_jours": 0.04,
+      "ic95": [
+       0.016,
+       0.098
+      ],
+      "delai_median": 0.0
+     },
+     "statistique": {
+      "jour_meme": 0.06,
+      "en_7_jours": 0.06,
+      "ic95": [
+       0.028,
+       0.125
+      ],
+      "delai_median": 0.0
+     },
+     "ensemble": {
+      "jour_meme": 1.0,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.963,
+       1.0
+      ],
+      "delai_median": 0.0
+     }
+    },
+    "1.0": {
+     "classique": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "reconciliation": {
+      "jour_meme": 1.0,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.963,
+       1.0
+      ],
+      "delai_median": 0.0
+     },
+     "statistique_ca": {
+      "jour_meme": 0.1,
+      "en_7_jours": 0.1,
+      "ic95": [
+       0.055,
+       0.174
+      ],
+      "delai_median": 0.0
+     },
+     "statistique": {
+      "jour_meme": 0.36,
+      "en_7_jours": 0.36,
+      "ic95": [
+       0.273,
+       0.458
+      ],
+      "delai_median": 0.0
+     },
+     "ensemble": {
+      "jour_meme": 1.0,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.963,
+       1.0
+      ],
+      "delai_median": 0.0
+     }
+    },
+    "2.0": {
+     "classique": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "reconciliation": {
+      "jour_meme": 1.0,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.963,
+       1.0
+      ],
+      "delai_median": 0.0
+     },
+     "statistique_ca": {
+      "jour_meme": 0.1,
+      "en_7_jours": 0.1,
+      "ic95": [
+       0.055,
+       0.174
+      ],
+      "delai_median": 0.0
+     },
+     "statistique": {
+      "jour_meme": 0.49,
+      "en_7_jours": 0.49,
+      "ic95": [
+       0.394,
+       0.587
+      ],
+      "delai_median": 0.0
+     },
+     "ensemble": {
+      "jour_meme": 1.0,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.963,
+       1.0
+      ],
+      "delai_median": 0.0
+     }
+    },
+    "4.0": {
+     "classique": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "reconciliation": {
+      "jour_meme": 1.0,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.963,
+       1.0
+      ],
+      "delai_median": 0.0
+     },
+     "statistique_ca": {
+      "jour_meme": 0.14,
+      "en_7_jours": 0.14,
+      "ic95": [
+       0.085,
+       0.221
+      ],
+      "delai_median": 0.0
+     },
+     "statistique": {
+      "jour_meme": 0.52,
+      "en_7_jours": 0.52,
+      "ic95": [
+       0.423,
+       0.615
+      ],
+      "delai_median": 0.0
+     },
+     "ensemble": {
+      "jour_meme": 1.0,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.963,
+       1.0
+      ],
+      "delai_median": 0.0
+     }
+    }
+   }
+  },
+  {
+   "panne": "extraction_trop_tot",
+   "tirages": 100,
+   "sans_effet": 0,
+   "ecart_ca": -0.427,
+   "ecart_export": 0.032,
+   "budgets": {
+    "0.5": {
+     "classique": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "reconciliation": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "statistique_ca": {
+      "jour_meme": 0.01,
+      "en_7_jours": 0.1,
+      "ic95": [
+       0.055,
+       0.174
+      ],
+      "delai_median": 2.5
+     },
+     "statistique": {
+      "jour_meme": 0.04,
+      "en_7_jours": 0.13,
+      "ic95": [
+       0.078,
+       0.21
+      ],
+      "delai_median": 2.0
+     },
+     "ensemble": {
+      "jour_meme": 0.04,
+      "en_7_jours": 0.13,
+      "ic95": [
+       0.078,
+       0.21
+      ],
+      "delai_median": 2.0
+     }
+    },
+    "1.0": {
+     "classique": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "reconciliation": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "statistique_ca": {
+      "jour_meme": 0.03,
+      "en_7_jours": 0.24,
+      "ic95": [
+       0.167,
+       0.332
+      ],
+      "delai_median": 2.0
+     },
+     "statistique": {
+      "jour_meme": 0.37,
+      "en_7_jours": 0.83,
+      "ic95": [
+       0.745,
+       0.891
+      ],
+      "delai_median": 1.0
+     },
+     "ensemble": {
+      "jour_meme": 0.37,
+      "en_7_jours": 0.83,
+      "ic95": [
+       0.745,
+       0.891
+      ],
+      "delai_median": 1.0
+     }
+    },
+    "2.0": {
+     "classique": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "reconciliation": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "statistique_ca": {
+      "jour_meme": 0.12,
+      "en_7_jours": 0.36,
+      "ic95": [
+       0.273,
+       0.458
+      ],
+      "delai_median": 1.0
+     },
+     "statistique": {
+      "jour_meme": 0.51,
+      "en_7_jours": 0.98,
+      "ic95": [
+       0.93,
+       0.994
+      ],
+      "delai_median": 0.0
+     },
+     "ensemble": {
+      "jour_meme": 0.51,
+      "en_7_jours": 0.98,
+      "ic95": [
+       0.93,
+       0.994
+      ],
+      "delai_median": 0.0
+     }
+    },
+    "4.0": {
+     "classique": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "reconciliation": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "statistique_ca": {
+      "jour_meme": 0.19,
+      "en_7_jours": 0.51,
+      "ic95": [
+       0.413,
+       0.606
+      ],
+      "delai_median": 1.0
+     },
+     "statistique": {
+      "jour_meme": 0.55,
+      "en_7_jours": 0.96,
+      "ic95": [
+       0.902,
+       0.984
+      ],
+      "delai_median": 0.0
+     },
+     "ensemble": {
+      "jour_meme": 0.55,
+      "en_7_jours": 0.96,
+      "ic95": [
+       0.902,
+       0.984
+      ],
+      "delai_median": 0.0
+     }
+    }
+   }
+  },
+  {
+   "panne": "fichier_veille",
+   "tirages": 100,
+   "sans_effet": 0,
+   "ecart_ca": -1.0,
+   "ecart_export": -0.1071,
+   "budgets": {
+    "0.5": {
+     "classique": {
+      "jour_meme": 1.0,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.963,
+       1.0
+      ],
+      "delai_median": 0.0
+     },
+     "reconciliation": {
+      "jour_meme": 1.0,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.963,
+       1.0
+      ],
+      "delai_median": 0.0
+     },
+     "statistique_ca": {
+      "jour_meme": 0.98,
+      "en_7_jours": 0.98,
+      "ic95": [
+       0.93,
+       0.994
+      ],
+      "delai_median": 0.0
+     },
+     "statistique": {
+      "jour_meme": 0.97,
+      "en_7_jours": 0.97,
+      "ic95": [
+       0.915,
+       0.99
+      ],
+      "delai_median": 0.0
+     },
+     "ensemble": {
+      "jour_meme": 1.0,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.963,
+       1.0
+      ],
+      "delai_median": 0.0
+     }
+    },
+    "1.0": {
+     "classique": {
+      "jour_meme": 1.0,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.963,
+       1.0
+      ],
+      "delai_median": 0.0
+     },
+     "reconciliation": {
+      "jour_meme": 1.0,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.963,
+       1.0
+      ],
+      "delai_median": 0.0
+     },
+     "statistique_ca": {
+      "jour_meme": 0.97,
+      "en_7_jours": 0.97,
+      "ic95": [
+       0.915,
+       0.99
+      ],
+      "delai_median": 0.0
+     },
+     "statistique": {
+      "jour_meme": 0.95,
+      "en_7_jours": 0.95,
+      "ic95": [
+       0.888,
+       0.978
+      ],
+      "delai_median": 0.0
+     },
+     "ensemble": {
+      "jour_meme": 1.0,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.963,
+       1.0
+      ],
+      "delai_median": 0.0
+     }
+    },
+    "2.0": {
+     "classique": {
+      "jour_meme": 1.0,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.963,
+       1.0
+      ],
+      "delai_median": 0.0
+     },
+     "reconciliation": {
+      "jour_meme": 1.0,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.963,
+       1.0
+      ],
+      "delai_median": 0.0
+     },
+     "statistique_ca": {
+      "jour_meme": 0.92,
+      "en_7_jours": 0.92,
+      "ic95": [
+       0.85,
+       0.959
+      ],
+      "delai_median": 0.0
+     },
+     "statistique": {
+      "jour_meme": 0.93,
+      "en_7_jours": 0.93,
+      "ic95": [
+       0.863,
+       0.966
+      ],
+      "delai_median": 0.0
+     },
+     "ensemble": {
+      "jour_meme": 1.0,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.963,
+       1.0
+      ],
+      "delai_median": 0.0
+     }
+    },
+    "4.0": {
+     "classique": {
+      "jour_meme": 1.0,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.963,
+       1.0
+      ],
+      "delai_median": 0.0
+     },
+     "reconciliation": {
+      "jour_meme": 1.0,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.963,
+       1.0
+      ],
+      "delai_median": 0.0
+     },
+     "statistique_ca": {
+      "jour_meme": 0.85,
+      "en_7_jours": 0.85,
+      "ic95": [
+       0.767,
+       0.907
+      ],
+      "delai_median": 0.0
+     },
+     "statistique": {
+      "jour_meme": 0.85,
+      "en_7_jours": 0.85,
+      "ic95": [
+       0.767,
+       0.907
+      ],
+      "delai_median": 0.0
+     },
+     "ensemble": {
+      "jour_meme": 1.0,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.963,
+       1.0
+      ],
+      "delai_median": 0.0
+     }
+    }
+   }
+  },
+  {
+   "panne": "prix_centimes",
+   "tirages": 100,
+   "sans_effet": 0,
+   "ecart_ca": 99.0,
+   "ecart_export": -0.0,
+   "budgets": {
+    "0.5": {
+     "classique": {
+      "jour_meme": 0.93,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.963,
+       1.0
+      ],
+      "delai_median": 0.0
+     },
+     "reconciliation": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "statistique_ca": {
+      "jour_meme": 0.98,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.963,
+       1.0
+      ],
+      "delai_median": 0.0
+     },
+     "statistique": {
+      "jour_meme": 0.97,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.963,
+       1.0
+      ],
+      "delai_median": 0.0
+     },
+     "ensemble": {
+      "jour_meme": 1.0,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.963,
+       1.0
+      ],
+      "delai_median": 0.0
+     }
+    },
+    "1.0": {
+     "classique": {
+      "jour_meme": 0.93,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.963,
+       1.0
+      ],
+      "delai_median": 0.0
+     },
+     "reconciliation": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "statistique_ca": {
+      "jour_meme": 0.97,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.963,
+       1.0
+      ],
+      "delai_median": 0.0
+     },
+     "statistique": {
+      "jour_meme": 0.95,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.963,
+       1.0
+      ],
+      "delai_median": 0.0
+     },
+     "ensemble": {
+      "jour_meme": 1.0,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.963,
+       1.0
+      ],
+      "delai_median": 0.0
+     }
+    },
+    "2.0": {
+     "classique": {
+      "jour_meme": 0.93,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.963,
+       1.0
+      ],
+      "delai_median": 0.0
+     },
+     "reconciliation": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "statistique_ca": {
+      "jour_meme": 0.92,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.963,
+       1.0
+      ],
+      "delai_median": 0.0
+     },
+     "statistique": {
+      "jour_meme": 0.93,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.963,
+       1.0
+      ],
+      "delai_median": 0.0
+     },
+     "ensemble": {
+      "jour_meme": 0.99,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.963,
+       1.0
+      ],
+      "delai_median": 0.0
+     }
+    },
+    "4.0": {
+     "classique": {
+      "jour_meme": 0.93,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.963,
+       1.0
+      ],
+      "delai_median": 0.0
+     },
+     "reconciliation": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "statistique_ca": {
+      "jour_meme": 0.85,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.963,
+       1.0
+      ],
+      "delai_median": 0.0
+     },
+     "statistique": {
+      "jour_meme": 0.85,
+      "en_7_jours": 0.99,
+      "ic95": [
+       0.946,
+       0.998
+      ],
+      "delai_median": 0.0
+     },
+     "ensemble": {
+      "jour_meme": 0.98,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.963,
+       1.0
+      ],
+      "delai_median": 0.0
+     }
+    }
+   }
+  },
+  {
+   "panne": "prix_ttc",
+   "tirages": 100,
+   "sans_effet": 0,
+   "ecart_ca": 0.2001,
+   "ecart_export": -0.0001,
+   "budgets": {
+    "0.5": {
+     "classique": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "reconciliation": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "statistique_ca": {
+      "jour_meme": 0.02,
+      "en_7_jours": 0.06,
+      "ic95": [
+       0.028,
+       0.125
+      ],
+      "delai_median": 2.0
+     },
+     "statistique": {
+      "jour_meme": 0.14,
+      "en_7_jours": 0.18,
+      "ic95": [
+       0.117,
+       0.267
+      ],
+      "delai_median": 0.0
+     },
+     "ensemble": {
+      "jour_meme": 0.14,
+      "en_7_jours": 0.18,
+      "ic95": [
+       0.117,
+       0.267
+      ],
+      "delai_median": 0.0
+     }
+    },
+    "1.0": {
+     "classique": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "reconciliation": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "statistique_ca": {
+      "jour_meme": 0.04,
+      "en_7_jours": 0.21,
+      "ic95": [
+       0.142,
+       0.3
+      ],
+      "delai_median": 3.0
+     },
+     "statistique": {
+      "jour_meme": 0.85,
+      "en_7_jours": 0.89,
+      "ic95": [
+       0.814,
+       0.937
+      ],
+      "delai_median": 0.0
+     },
+     "ensemble": {
+      "jour_meme": 0.85,
+      "en_7_jours": 0.89,
+      "ic95": [
+       0.814,
+       0.937
+      ],
+      "delai_median": 0.0
+     }
+    },
+    "2.0": {
+     "classique": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "reconciliation": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "statistique_ca": {
+      "jour_meme": 0.04,
+      "en_7_jours": 0.28,
+      "ic95": [
+       0.201,
+       0.375
+      ],
+      "delai_median": 2.5
+     },
+     "statistique": {
+      "jour_meme": 0.93,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.963,
+       1.0
+      ],
+      "delai_median": 0.0
+     },
+     "ensemble": {
+      "jour_meme": 0.93,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.963,
+       1.0
+      ],
+      "delai_median": 0.0
+     }
+    },
+    "4.0": {
+     "classique": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "reconciliation": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "statistique_ca": {
+      "jour_meme": 0.1,
+      "en_7_jours": 0.57,
+      "ic95": [
+       0.472,
+       0.663
+      ],
+      "delai_median": 2.0
+     },
+     "statistique": {
+      "jour_meme": 0.85,
+      "en_7_jours": 0.99,
+      "ic95": [
+       0.946,
+       0.998
+      ],
+      "delai_median": 0.0
+     },
+     "ensemble": {
+      "jour_meme": 0.85,
+      "en_7_jours": 0.99,
+      "ic95": [
+       0.946,
+       0.998
+      ],
+      "delai_median": 0.0
+     }
+    }
+   }
+  },
+  {
+   "panne": "fuseau_horaire",
+   "tirages": 100,
+   "sans_effet": 0,
+   "ecart_ca": 0.1742,
+   "ecart_export": 0.0136,
+   "budgets": {
+    "0.5": {
+     "classique": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "reconciliation": {
+      "jour_meme": 1.0,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.963,
+       1.0
+      ],
+      "delai_median": 0.0
+     },
+     "statistique_ca": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.06,
+      "ic95": [
+       0.028,
+       0.125
+      ],
+      "delai_median": 3.0
+     },
+     "statistique": {
+      "jour_meme": 0.14,
+      "en_7_jours": 0.18,
+      "ic95": [
+       0.117,
+       0.267
+      ],
+      "delai_median": 0.0
+     },
+     "ensemble": {
+      "jour_meme": 1.0,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.963,
+       1.0
+      ],
+      "delai_median": 0.0
+     }
+    },
+    "1.0": {
+     "classique": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "reconciliation": {
+      "jour_meme": 1.0,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.963,
+       1.0
+      ],
+      "delai_median": 0.0
+     },
+     "statistique_ca": {
+      "jour_meme": 0.02,
+      "en_7_jours": 0.09,
+      "ic95": [
+       0.048,
+       0.162
+      ],
+      "delai_median": 3.0
+     },
+     "statistique": {
+      "jour_meme": 0.85,
+      "en_7_jours": 0.9,
+      "ic95": [
+       0.826,
+       0.945
+      ],
+      "delai_median": 0.0
+     },
+     "ensemble": {
+      "jour_meme": 1.0,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.963,
+       1.0
+      ],
+      "delai_median": 0.0
+     }
+    },
+    "2.0": {
+     "classique": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "reconciliation": {
+      "jour_meme": 1.0,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.963,
+       1.0
+      ],
+      "delai_median": 0.0
+     },
+     "statistique_ca": {
+      "jour_meme": 0.04,
+      "en_7_jours": 0.23,
+      "ic95": [
+       0.158,
+       0.322
+      ],
+      "delai_median": 3.0
+     },
+     "statistique": {
+      "jour_meme": 0.93,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.963,
+       1.0
+      ],
+      "delai_median": 0.0
+     },
+     "ensemble": {
+      "jour_meme": 1.0,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.963,
+       1.0
+      ],
+      "delai_median": 0.0
+     }
+    },
+    "4.0": {
+     "classique": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "reconciliation": {
+      "jour_meme": 1.0,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.963,
+       1.0
+      ],
+      "delai_median": 0.0
+     },
+     "statistique_ca": {
+      "jour_meme": 0.07,
+      "en_7_jours": 0.35,
+      "ic95": [
+       0.264,
+       0.447
+      ],
+      "delai_median": 2.0
+     },
+     "statistique": {
+      "jour_meme": 0.85,
+      "en_7_jours": 0.99,
+      "ic95": [
+       0.946,
+       0.998
+      ],
+      "delai_median": 0.0
+     },
+     "ensemble": {
+      "jour_meme": 1.0,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.963,
+       1.0
+      ],
+      "delai_median": 0.0
+     }
+    }
+   }
+  },
+  {
+   "panne": "jointure_perte",
+   "tirages": 89,
+   "sans_effet": 11,
+   "ecart_ca": -0.0678,
+   "ecart_export": -0.06,
+   "budgets": {
+    "0.5": {
+     "classique": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.041
+      ],
+      "delai_median": null
+     },
+     "reconciliation": {
+      "jour_meme": 1.0,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.959,
+       1.0
+      ],
+      "delai_median": 0.0
+     },
+     "statistique_ca": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.041
+      ],
+      "delai_median": null
+     },
+     "statistique": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.041
+      ],
+      "delai_median": null
+     },
+     "ensemble": {
+      "jour_meme": 1.0,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.959,
+       1.0
+      ],
+      "delai_median": 0.0
+     }
+    },
+    "1.0": {
+     "classique": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.041
+      ],
+      "delai_median": null
+     },
+     "reconciliation": {
+      "jour_meme": 1.0,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.959,
+       1.0
+      ],
+      "delai_median": 0.0
+     },
+     "statistique_ca": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.041
+      ],
+      "delai_median": null
+     },
+     "statistique": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.041
+      ],
+      "delai_median": null
+     },
+     "ensemble": {
+      "jour_meme": 1.0,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.959,
+       1.0
+      ],
+      "delai_median": 0.0
+     }
+    },
+    "2.0": {
+     "classique": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.041
+      ],
+      "delai_median": null
+     },
+     "reconciliation": {
+      "jour_meme": 1.0,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.959,
+       1.0
+      ],
+      "delai_median": 0.0
+     },
+     "statistique_ca": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.011,
+      "ic95": [
+       0.002,
+       0.061
+      ],
+      "delai_median": 6.0
+     },
+     "statistique": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.011,
+      "ic95": [
+       0.002,
+       0.061
+      ],
+      "delai_median": 4.0
+     },
+     "ensemble": {
+      "jour_meme": 1.0,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.959,
+       1.0
+      ],
+      "delai_median": 0.0
+     }
+    },
+    "4.0": {
+     "classique": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.041
+      ],
+      "delai_median": null
+     },
+     "reconciliation": {
+      "jour_meme": 1.0,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.959,
+       1.0
+      ],
+      "delai_median": 0.0
+     },
+     "statistique_ca": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.045,
+      "ic95": [
+       0.018,
+       0.11
+      ],
+      "delai_median": 2.0
+     },
+     "statistique": {
+      "jour_meme": 0.022,
+      "en_7_jours": 0.056,
+      "ic95": [
+       0.024,
+       0.125
+      ],
+      "delai_median": 3.0
+     },
+     "ensemble": {
+      "jour_meme": 1.0,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.959,
+       1.0
+      ],
+      "delai_median": 0.0
+     }
+    }
+   }
+  },
+  {
+   "panne": "jointure_multiplie",
+   "tirages": 94,
+   "sans_effet": 6,
+   "ecart_ca": 0.0553,
+   "ecart_export": 0.0419,
+   "budgets": {
+    "0.5": {
+     "classique": {
+      "jour_meme": 1.0,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.961,
+       1.0
+      ],
+      "delai_median": 0.0
+     },
+     "reconciliation": {
+      "jour_meme": 1.0,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.961,
+       1.0
+      ],
+      "delai_median": 0.0
+     },
+     "statistique_ca": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.039
+      ],
+      "delai_median": null
+     },
+     "statistique": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.039
+      ],
+      "delai_median": null
+     },
+     "ensemble": {
+      "jour_meme": 1.0,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.961,
+       1.0
+      ],
+      "delai_median": 0.0
+     }
+    },
+    "1.0": {
+     "classique": {
+      "jour_meme": 1.0,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.961,
+       1.0
+      ],
+      "delai_median": 0.0
+     },
+     "reconciliation": {
+      "jour_meme": 1.0,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.961,
+       1.0
+      ],
+      "delai_median": 0.0
+     },
+     "statistique_ca": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.011,
+      "ic95": [
+       0.002,
+       0.058
+      ],
+      "delai_median": 3.0
+     },
+     "statistique": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.039
+      ],
+      "delai_median": null
+     },
+     "ensemble": {
+      "jour_meme": 1.0,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.961,
+       1.0
+      ],
+      "delai_median": 0.0
+     }
+    },
+    "2.0": {
+     "classique": {
+      "jour_meme": 1.0,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.961,
+       1.0
+      ],
+      "delai_median": 0.0
+     },
+     "reconciliation": {
+      "jour_meme": 1.0,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.961,
+       1.0
+      ],
+      "delai_median": 0.0
+     },
+     "statistique_ca": {
+      "jour_meme": 0.021,
+      "en_7_jours": 0.064,
+      "ic95": [
+       0.03,
+       0.132
+      ],
+      "delai_median": 1.0
+     },
+     "statistique": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.011,
+      "ic95": [
+       0.002,
+       0.058
+      ],
+      "delai_median": 3.0
+     },
+     "ensemble": {
+      "jour_meme": 1.0,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.961,
+       1.0
+      ],
+      "delai_median": 0.0
+     }
+    },
+    "4.0": {
+     "classique": {
+      "jour_meme": 1.0,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.961,
+       1.0
+      ],
+      "delai_median": 0.0
+     },
+     "reconciliation": {
+      "jour_meme": 1.0,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.961,
+       1.0
+      ],
+      "delai_median": 0.0
+     },
+     "statistique_ca": {
+      "jour_meme": 0.032,
+      "en_7_jours": 0.043,
+      "ic95": [
+       0.017,
+       0.104
+      ],
+      "delai_median": 0.0
+     },
+     "statistique": {
+      "jour_meme": 0.021,
+      "en_7_jours": 0.064,
+      "ic95": [
+       0.03,
+       0.132
+      ],
+      "delai_median": 1.0
+     },
+     "ensemble": {
+      "jour_meme": 1.0,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.961,
+       1.0
+      ],
+      "delai_median": 0.0
+     }
+    }
+   }
+  },
+  {
+   "panne": "devise_melangee",
+   "tirages": 100,
+   "sans_effet": 0,
+   "ecart_ca": 0.0471,
+   "ecart_export": 0.0299,
+   "budgets": {
+    "0.5": {
+     "classique": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "reconciliation": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "statistique_ca": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "statistique": {
+      "jour_meme": 0.01,
+      "en_7_jours": 0.01,
+      "ic95": [
+       0.002,
+       0.054
+      ],
+      "delai_median": 0.0
+     },
+     "ensemble": {
+      "jour_meme": 0.01,
+      "en_7_jours": 0.01,
+      "ic95": [
+       0.002,
+       0.054
+      ],
+      "delai_median": 0.0
+     }
+    },
+    "1.0": {
+     "classique": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "reconciliation": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "statistique_ca": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "statistique": {
+      "jour_meme": 0.01,
+      "en_7_jours": 0.01,
+      "ic95": [
+       0.002,
+       0.054
+      ],
+      "delai_median": 0.0
+     },
+     "ensemble": {
+      "jour_meme": 0.01,
+      "en_7_jours": 0.01,
+      "ic95": [
+       0.002,
+       0.054
+      ],
+      "delai_median": 0.0
+     }
+    },
+    "2.0": {
+     "classique": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "reconciliation": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "statistique_ca": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.06,
+      "ic95": [
+       0.028,
+       0.125
+      ],
+      "delai_median": 2.0
+     },
+     "statistique": {
+      "jour_meme": 0.01,
+      "en_7_jours": 0.01,
+      "ic95": [
+       0.002,
+       0.054
+      ],
+      "delai_median": 0.0
+     },
+     "ensemble": {
+      "jour_meme": 0.01,
+      "en_7_jours": 0.01,
+      "ic95": [
+       0.002,
+       0.054
+      ],
+      "delai_median": 0.0
+     }
+    },
+    "4.0": {
+     "classique": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "reconciliation": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "statistique_ca": {
+      "jour_meme": 0.03,
+      "en_7_jours": 0.1,
+      "ic95": [
+       0.055,
+       0.174
+      ],
+      "delai_median": 3.5
+     },
+     "statistique": {
+      "jour_meme": 0.01,
+      "en_7_jours": 0.06,
+      "ic95": [
+       0.028,
+       0.125
+      ],
+      "delai_median": 1.5
+     },
+     "ensemble": {
+      "jour_meme": 0.01,
+      "en_7_jours": 0.06,
+      "ic95": [
+       0.028,
+       0.125
+      ],
+      "delai_median": 1.5
+     }
+    }
+   }
+  },
+  {
+   "panne": "taux_fige",
+   "tirages": 100,
+   "sans_effet": 0,
+   "ecart_ca": -0.0052,
+   "ecart_export": -0.0,
+   "budgets": {
+    "0.5": {
+     "classique": {
+      "jour_meme": 0.01,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.963,
+       1.0
+      ],
+      "delai_median": 3.0
+     },
+     "reconciliation": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "statistique_ca": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "statistique": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "ensemble": {
+      "jour_meme": 0.01,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.963,
+       1.0
+      ],
+      "delai_median": 3.0
+     }
+    },
+    "1.0": {
+     "classique": {
+      "jour_meme": 0.01,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.963,
+       1.0
+      ],
+      "delai_median": 3.0
+     },
+     "reconciliation": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "statistique_ca": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "statistique": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "ensemble": {
+      "jour_meme": 0.01,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.963,
+       1.0
+      ],
+      "delai_median": 3.0
+     }
+    },
+    "2.0": {
+     "classique": {
+      "jour_meme": 0.01,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.963,
+       1.0
+      ],
+      "delai_median": 3.0
+     },
+     "reconciliation": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "statistique_ca": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.01,
+      "ic95": [
+       0.002,
+       0.054
+      ],
+      "delai_median": 4.0
+     },
+     "statistique": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "ensemble": {
+      "jour_meme": 0.01,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.963,
+       1.0
+      ],
+      "delai_median": 3.0
+     }
+    },
+    "4.0": {
+     "classique": {
+      "jour_meme": 0.01,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.963,
+       1.0
+      ],
+      "delai_median": 3.0
+     },
+     "reconciliation": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "statistique_ca": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.01,
+      "ic95": [
+       0.002,
+       0.054
+      ],
+      "delai_median": 5.0
+     },
+     "statistique": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "ensemble": {
+      "jour_meme": 0.01,
+      "en_7_jours": 1.0,
+      "ic95": [
+       0.963,
+       1.0
+      ],
+      "delai_median": 3.0
+     }
+    }
+   }
+  },
+  {
+   "panne": "pays_par_defaut",
+   "tirages": 100,
+   "sans_effet": 0,
+   "ecart_ca": 0.0,
+   "ecart_export": -0.2016,
+   "budgets": {
+    "0.5": {
+     "classique": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "reconciliation": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "statistique_ca": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "statistique": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.01,
+      "ic95": [
+       0.002,
+       0.054
+      ],
+      "delai_median": 3.0
+     },
+     "ensemble": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.01,
+      "ic95": [
+       0.002,
+       0.054
+      ],
+      "delai_median": 3.0
+     }
+    },
+    "1.0": {
+     "classique": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "reconciliation": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "statistique_ca": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "statistique": {
+      "jour_meme": 0.02,
+      "en_7_jours": 0.09,
+      "ic95": [
+       0.048,
+       0.162
+      ],
+      "delai_median": 1.0
+     },
+     "ensemble": {
+      "jour_meme": 0.02,
+      "en_7_jours": 0.09,
+      "ic95": [
+       0.048,
+       0.162
+      ],
+      "delai_median": 1.0
+     }
+    },
+    "2.0": {
+     "classique": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "reconciliation": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "statistique_ca": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "statistique": {
+      "jour_meme": 0.13,
+      "en_7_jours": 0.3,
+      "ic95": [
+       0.219,
+       0.396
+      ],
+      "delai_median": 1.0
+     },
+     "ensemble": {
+      "jour_meme": 0.13,
+      "en_7_jours": 0.3,
+      "ic95": [
+       0.219,
+       0.396
+      ],
+      "delai_median": 1.0
+     }
+    },
+    "4.0": {
+     "classique": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "reconciliation": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "statistique_ca": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "statistique": {
+      "jour_meme": 0.25,
+      "en_7_jours": 0.48,
+      "ic95": [
+       0.385,
+       0.577
+      ],
+      "delai_median": 0.0
+     },
+     "ensemble": {
+      "jour_meme": 0.25,
+      "en_7_jours": 0.48,
+      "ic95": [
+       0.385,
+       0.577
+      ],
+      "delai_median": 0.0
+     }
+    }
+   }
+  },
+  {
+   "panne": "retours_perdus",
+   "tirages": 100,
+   "sans_effet": 0,
+   "ecart_ca": 0.0629,
+   "ecart_export": -0.0026,
+   "budgets": {
+    "0.5": {
+     "classique": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "reconciliation": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "statistique_ca": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "statistique": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "ensemble": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     }
+    },
+    "1.0": {
+     "classique": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "reconciliation": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "statistique_ca": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "statistique": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "ensemble": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     }
+    },
+    "2.0": {
+     "classique": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "reconciliation": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "statistique_ca": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.04,
+      "ic95": [
+       0.016,
+       0.098
+      ],
+      "delai_median": 3.5
+     },
+     "statistique": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.01,
+      "ic95": [
+       0.002,
+       0.054
+      ],
+      "delai_median": 1.0
+     },
+     "ensemble": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.01,
+      "ic95": [
+       0.002,
+       0.054
+      ],
+      "delai_median": 1.0
+     }
+    },
+    "4.0": {
+     "classique": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "reconciliation": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.037
+      ],
+      "delai_median": null
+     },
+     "statistique_ca": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.05,
+      "ic95": [
+       0.022,
+       0.112
+      ],
+      "delai_median": 4.0
+     },
+     "statistique": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.05,
+      "ic95": [
+       0.022,
+       0.112
+      ],
+      "delai_median": 3.0
+     },
+     "ensemble": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.05,
+      "ic95": [
+       0.022,
+       0.112
+      ],
+      "delai_median": 3.0
+     }
+    }
+   }
+  },
+  {
+   "panne": "reprise_purgee",
+   "tirages": 96,
+   "sans_effet": 2,
+   "ecart_ca": -0.0651,
+   "ecart_export": 0.0047,
+   "budgets": {
+    "0.5": {
+     "classique": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.038
+      ],
+      "delai_median": null
+     },
+     "reconciliation": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.038
+      ],
+      "delai_median": null
+     },
+     "statistique_ca": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.038
+      ],
+      "delai_median": null
+     },
+     "statistique": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.038
+      ],
+      "delai_median": null
+     },
+     "ensemble": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.038
+      ],
+      "delai_median": null
+     }
+    },
+    "1.0": {
+     "classique": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.038
+      ],
+      "delai_median": null
+     },
+     "reconciliation": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.038
+      ],
+      "delai_median": null
+     },
+     "statistique_ca": {
+      "jour_meme": 0.021,
+      "en_7_jours": 0.021,
+      "ic95": [
+       0.006,
+       0.073
+      ],
+      "delai_median": 0.0
+     },
+     "statistique": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.038
+      ],
+      "delai_median": null
+     },
+     "ensemble": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.038
+      ],
+      "delai_median": null
+     }
+    },
+    "2.0": {
+     "classique": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.038
+      ],
+      "delai_median": null
+     },
+     "reconciliation": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.038
+      ],
+      "delai_median": null
+     },
+     "statistique_ca": {
+      "jour_meme": 0.031,
+      "en_7_jours": 0.031,
+      "ic95": [
+       0.011,
+       0.088
+      ],
+      "delai_median": 0.0
+     },
+     "statistique": {
+      "jour_meme": 0.021,
+      "en_7_jours": 0.021,
+      "ic95": [
+       0.006,
+       0.073
+      ],
+      "delai_median": 0.0
+     },
+     "ensemble": {
+      "jour_meme": 0.021,
+      "en_7_jours": 0.021,
+      "ic95": [
+       0.006,
+       0.073
+      ],
+      "delai_median": 0.0
+     }
+    },
+    "4.0": {
+     "classique": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.038
+      ],
+      "delai_median": null
+     },
+     "reconciliation": {
+      "jour_meme": 0.0,
+      "en_7_jours": 0.0,
+      "ic95": [
+       0.0,
+       0.038
+      ],
+      "delai_median": null
+     },
+     "statistique_ca": {
+      "jour_meme": 0.031,
+      "en_7_jours": 0.031,
+      "ic95": [
+       0.011,
+       0.088
+      ],
+      "delai_median": 0.0
+     },
+     "statistique": {
+      "jour_meme": 0.031,
+      "en_7_jours": 0.031,
+      "ic95": [
+       0.011,
+       0.088
+      ],
+      "delai_median": 0.0
+     },
+     "ensemble": {
+      "jour_meme": 0.031,
+      "en_7_jours": 0.031,
+      "ic95": [
+       0.011,
+       0.088
+      ],
+      "delai_median": 0.0
+     }
+    }
+   }
+  }
+ ]
+}

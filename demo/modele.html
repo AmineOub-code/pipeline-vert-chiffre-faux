@@ -91,7 +91,7 @@ a{color:var(--bleu)}
 </section>
 
 <section>
-<h2>4. Les quinze pannes, sur <span id="nb-tirages"></span> tirages chacune</h2>
+<h2>4. Les quinze pannes, jusqu'à <span id="nb-tirages"></span> tirages chacune</h2>
 <p class="petit doux" id="phrase"></p>
 <div class="deroule"><table id="bilan"></table></div>
 <p class="petit doux" id="fausses" style="margin:12px 0 0"></p>
@@ -152,7 +152,7 @@ function grille(p){
     else{const avant=Object.entries(s[n]);d=avant.map(([a,b])=>`${a} (${b})`).join(" ; ")}
     vus.push(`<p><b>${t}</b>, ${k?`${k} jour${k>1?"s":""} ouvert${k>1?"s":""} après`:"le jour même"} : ${d}.</p>`)});
   const v=$("verdict");v.className="verdict "+(vus.length?"vu":"rien");
-  v.innerHTML=vus.length?vus.join(""):"<p><b>Personne ne l'a vu.</b> Les quatre contrôles restent silencieux : le chiffre faux part chez le client.</p>";
+  v.innerHTML=vus.length?vus.join(""):"<p><b>Personne ne l'a vu.</b> Aucun contrôle ne réagit à la panne : le chiffre faux part chez le client.</p>";
 }
 function bilan(){
   const R=D.resume,c=v=>`<div class="barre" title="${pc(v,1)}"><span style="width:${v*100}%"></span><em>${pc(v)}</em></div>`;
