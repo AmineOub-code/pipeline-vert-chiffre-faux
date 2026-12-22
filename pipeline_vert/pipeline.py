@@ -61,11 +61,13 @@ def deposer(
         shutil.copy(fichier, depot / f"ventes_{jour}_reprise.csv")
 
 
-def executer(con: duckdb.DuckDBPyConnection, jour: dt.date, depot: Path) -> str:
-    """Traite un jour. Se rejoue autant de fois que l'on veut sans créer de doublon."""
+def executer(con: duckdb.DuckDBPyConnection, jour: dt.date, depot: Path) -> None:
+    """Traite un jour. Se rejoue autant de fois que l'on veut sans créer de doublon.
+
+    « Vert » veut dire : aucune exception. Un fichier illisible arrête le traitement.
+    """
     con.execute("set variable jour = ?::date", [jour])
     con.execute("set variable motif_ventes = ?", [f"{depot}/ventes_{jour}*.csv"])
     con.execute("set variable motif_manifeste = ?", [f"{depot}/manifeste_{jour}.csv"])
     for etape in ("01_charger", "02_ventes", "03_indicateurs"):
         con.execute(SQL[etape])
-    return "vert"

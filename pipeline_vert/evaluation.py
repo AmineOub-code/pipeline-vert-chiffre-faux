@@ -4,9 +4,7 @@ Le contrefactuel est exact : chaque épisode part de l'entrepôt sain de la veil
 transaction, puis est annulé. Une alerte ne compte que si le même jour sain n'alertait pas.
 """
 
-import csv
 import datetime as dt
-import json
 import math
 import tempfile
 from collections import defaultdict
@@ -17,34 +15,37 @@ import numpy as np
 
 from pipeline_vert import controles as ctl
 from pipeline_vert.pannes import PANNES, PAR_CODE, RECUL_REPRISE
-from pipeline_vert.pipeline import RACINE, deposer, executer, jours_ouverts, ouvrir
+from pipeline_vert.pipeline import deposer, executer, jours_ouverts, ouvrir
 
 DEBUT = dt.date(2010, 7, 1)  # avant : réglage des bornes et des seuils
 FIN = dt.date(2011, 11, 30)
 HORIZON = 7
-RESULTATS = RACINE / "resultats"
-NIVEAUX = ["classique", "reconciliation", "statistique_ca", "statistique", "ensemble"]
+TIRAGES = 100  # nombre de tirages des résultats publiés
+NIVEAUX = [*ctl.SIMPLES, "statistique_ca", "statistique", "ensemble"]
 PREMIERE_GRAINE = 1000  # les graines 0 à 99 ont servi à la mise au point
 
 
 def tirer_episodes(jours: list[dt.date], tirages: int) -> list[dict]:
-    """Même jour de départ pour toutes les pannes d'une graine ; gravité propre à chaque panne."""
+    """Mêmes jours de départ pour toutes les pannes ; gravité propre à chaque panne.
+
+    Les jours sont tirés sans remise. Les premiers sont laissés de côté pour que le jour rejoué
+    par `reprise_purgee`, vingt jours plus tôt, soit lui aussi dans la période évaluée.
+    """
     jours = [j for j in jours if j <= FIN]
-    possibles = [i for i, j in enumerate(jours[: 1 - HORIZON]) if j >= DEBUT]
-    episodes = []
-    for graine in range(PREMIERE_GRAINE, PREMIERE_GRAINE + tirages):
-        depart = int(np.random.default_rng(graine).choice(possibles))
-        for rang, panne in enumerate(PANNES):
-            parametres = panne.tirer(np.random.default_rng([graine, rang]))
-            episodes.append(
-                {
-                    "panne": panne.code,
-                    "graine": graine,
-                    "depart": depart,
-                    "parametres": parametres | {"graine": graine},
-                }
-            )
-    return episodes
+    premier = next(i for i, j in enumerate(jours) if j >= DEBUT) + RECUL_REPRISE
+    possibles = np.arange(premier, len(jours) - HORIZON + 1)
+    departs = np.random.default_rng(PREMIERE_GRAINE).choice(possibles, tirages, replace=False)
+    return [
+        {
+            "panne": panne.code,
+            "graine": PREMIERE_GRAINE + n,
+            "depart": int(depart),
+            "parametres": panne.tirer(np.random.default_rng([PREMIERE_GRAINE + n, rang]))
+            | {"graine": PREMIERE_GRAINE + n},
+        }
+        for n, depart in enumerate(departs)
+        for rang, panne in enumerate(PANNES)
+    ]
 
 
 def lire_indicateurs(con, jour: dt.date) -> dict | None:
@@ -69,12 +70,16 @@ def jouer_episode(con, jours: list[dt.date], episode: dict, depot: Path) -> list
             con.execute(panne.sql.format(jour=jours[depart], **episode["parametres"]))
         for i in a_traiter:
             deposer(con, jours[i], depot, panne, episode["parametres"])
-            statut = executer(con, jours[i], depot)
+            executer(con, jours[i], depot)
+            # un fichier peut aussi changer un jour déjà publié (fichier de la veille relu)
+            avant = con.execute(
+                "select distinct jour from jours_touches where jour < ? order by jour", [jours[i]]
+            ).fetchall()
             releves.append(
                 {
                     "jour": jours[i],
-                    "statut": statut,
                     "publie": lire_indicateurs(con, jours[i]),
+                    "autres": {j: lire_indicateurs(con, j) for (j,) in avant},
                     "controles": ctl.controler(con, jours[i]),
                 }
             )
@@ -117,33 +122,25 @@ def travailler(episodes: list[dict]) -> tuple[dict, list[dict]]:
 def alertes(controles: dict, budget: float = ctl.BUDGET) -> dict[str, bool]:
     """Réduit le détail des contrôles à une réponse par niveau."""
     stat = controles["statistique"]["alertes"]
-    reponse = {
-        "classique": bool(controles["classique"]),
-        "reconciliation": bool(controles["reconciliation"]),
-        "statistique_ca": budget in stat["ca_seul"],
-        "statistique": budget in stat["ca_et_techniques"],
-    }
-    reponse["ensemble"] = (
-        reponse["classique"] or reponse["reconciliation"] or reponse["statistique"]
-    )
+    reponse = {n: bool(controles[n]) for n in ctl.SIMPLES}
+    reponse["statistique_ca"] = budget in stat["ca_seul"]
+    reponse["statistique"] = budget in stat["ca_et_techniques"]
+    reponse["ensemble"] = reponse["statistique"] or any(reponse[n] for n in ctl.SIMPLES)
     return reponse
 
 
 def nouvelles_alertes(releve: dict, sain: dict, budget: float = ctl.BUDGET) -> dict[str, bool]:
     """Alertes dues à la panne : le même jour, sans panne, le niveau ne disait rien.
 
-    Pour les niveaux 1 et 2, on compare contrôle par contrôle.
+    Pour les contrôles simples, on compare contrôle par contrôle.
     """
     avec, sans = alertes(releve["controles"], budget), alertes(sain["controles"], budget)
     reponse = {
-        n: bool(set(releve["controles"][n]) - set(sain["controles"][n]))
-        for n in ("classique", "reconciliation")
+        n: bool(set(releve["controles"][n]) - set(sain["controles"][n])) for n in ctl.SIMPLES
     }
     for n in ("statistique_ca", "statistique"):
         reponse[n] = avec[n] and not sans[n]
-    reponse["ensemble"] = (
-        reponse["classique"] or reponse["reconciliation"] or reponse["statistique"]
-    )
+    reponse["ensemble"] = reponse["statistique"] or any(reponse[n] for n in ctl.SIMPLES)
     return reponse
 
 
@@ -171,109 +168,106 @@ def wilson(k: int, n: int) -> tuple[float, float]:
     return (centre - marge) / (1 + z * z / n), (centre + marge) / (1 + z * z / n)
 
 
+def mesurer(episodes: list[dict], sains: dict, niveau: str, budget: float) -> dict:
+    """Part des pannes vues, et délai compté depuis le premier jour où un chiffre est faux."""
+    delais = []
+    for e in episodes:
+        rangs = (
+            k
+            for k, r in enumerate(e["releves"])
+            if nouvelles_alertes(r, sains[r["jour"]], budget)[niveau]
+        )
+        rang = next(rangs, None)
+        if rang is not None:
+            delais.append(max(0, rang - e["debut_faux"]))
+    n, vus = len(episodes), len(delais)
+    return {
+        "vus": vus,
+        "part": round(vus / n, 3),
+        "part_jour_meme": round(delais.count(0) / n, 3),
+        "ic95": [round(x, 3) for x in wilson(vus, n)],
+        "delai_median_si_vue": float(np.median(delais)) if delais else None,
+    }
+
+
 def resumer(sains: dict, episodes: list[dict]) -> dict:
     evalues = {j: s for j, s in sains.items() if "controles" in s}
     mois = len({(j.year, j.month) for j in evalues})
-    fausses = {
-        str(b): {
-            n: round(sum(alertes(s["controles"], b)[n] for s in evalues.values()) / mois, 2)
-            for n in NIVEAUX
+    fausses = {}
+    for b in ctl.BUDGETS:
+        jours = [alertes(s["controles"], b) for s in evalues.values()]
+        nombres = {n: sum(j[n] for j in jours) for n in NIVEAUX}
+        fausses[str(b)] = {
+            n: {"nombre": k, "par_mois": round(k / mois, 2)} for n, k in nombres.items()
         }
-        for b in ctl.BUDGETS
-    }
-    justes = [
-        (s["publie"]["ca_eur"], c["prevu_ca"], *c["intervalle_ca"])
-        for s in evalues.values()
-        if "prevu_ca" in (c := s["controles"]["statistique"])
-    ]
-    ca, prevu, plancher, plafond = np.array(justes).T
-    causes = defaultdict(int)
-    for s in evalues.values():
-        for nom in s["controles"]["classique"]:
-            causes[nom] += 1
 
     lignes = []
     for panne in PANNES:
-        miens = [e for e in episodes if e["panne"] == panne.code]
-        # un jour déjà évalué sain sert de référence ; les reprises d'avant DEBUT sont écartées
-        miens = [e for e in miens if all(r["jour"] in evalues for r in e["releves"])]
-        joues = len(miens)
-        for e in miens:
+        joues = [e for e in episodes if e["panne"] == panne.code]
+        for e in joues:
             e["debut_faux"] = premier_jour_faux(e, sains)
         # exemple : le pays renommé n'a rien commandé de la semaine, aucun chiffre n'est faux
-        miens = [e for e in miens if e["debut_faux"] is not None]
-        ligne = {"panne": panne.code, "tirages": len(miens), "sans_effet": joues - len(miens)}
-        for nom, cle in (("ca_eur", "ecart_ca"), ("part_export", "ecart_export")):
-            pires = [
-                max(
-                    (ecart(r["publie"], sains[r["jour"]]["publie"], nom) for r in e["releves"]),
-                    key=abs,
-                )
-                for e in miens
+        miens = [e for e in joues if e["debut_faux"] is not None]
+        if not miens:
+            continue
+        for e in miens:
+            suite = [ecart(r["publie"], sains[r["jour"]]["publie"], "ca_eur") for r in e["releves"]]
+            premier = e["releves"][e["debut_faux"]]
+            vrai = sains[premier["jour"]]["publie"]
+            e["ecart_ca"] = suite[e["debut_faux"]]
+            e["ecart_export"] = ecart(premier["publie"], vrai, "part_export")
+            e["pire_ecart_ca"] = max(suite, key=abs)
+            autres = [
+                ecart(publie, sains[j]["publie"], "ca_eur")
+                for r in e["releves"]
+                for j, publie in r["autres"].items()
+                if j in sains
             ]
-            ligne[cle] = round(float(np.median(pires)), 4)
-            for e, pire in zip(miens, pires, strict=True):
-                e[cle] = pire
-        ligne["budgets"] = {}
-        for b in ctl.BUDGETS:
-            mesures = {}
-            for n in NIVEAUX:
-                delais = []
-                for e in miens:
-                    oui = [
-                        k
-                        for k, r in enumerate(e["releves"])
-                        if nouvelles_alertes(r, evalues[r["jour"]], b)[n]
-                    ]
-                    delais.append(max(0, oui[0] - e["debut_faux"]) if oui else None)
-                vus = [d for d in delais if d is not None]
-                bas, haut = wilson(len(vus), len(miens))
-                mesures[n] = {
-                    "jour_meme": round(sum(d == 0 for d in vus) / len(miens), 3),
-                    "en_7_jours": round(len(vus) / len(miens), 3),
-                    "ic95": [round(bas, 3), round(haut, 3)],
-                    "delai_median": float(np.median(vus)) if vus else None,
-                }
-            ligne["budgets"][str(b)] = mesures
-        lignes.append(ligne)
+            e["ecart_ca_autre_jour"] = max(autres, key=abs) if autres else None
+
+        def mediane(cle: str, parmi: list[dict] = miens) -> float | None:
+            valeurs = [e[cle] for e in parmi if e[cle] is not None]
+            return round(float(np.median(valeurs)), 4) if valeurs else None
+
+        lignes.append(
+            {
+                "panne": panne.code,
+                "jours_suivis": len(miens[0]["releves"]),
+                "tirages": len(miens),
+                "sans_effet": len(joues) - len(miens),
+                "ecart_ca": mediane("ecart_ca"),
+                "ecart_export": mediane("ecart_export"),
+                "pire_ecart_ca": mediane("pire_ecart_ca"),
+                "ecart_ca_autre_jour": mediane("ecart_ca_autre_jour"),
+                "budgets": {
+                    str(b): {n: mesurer(miens, evalues, n, b) for n in NIVEAUX} for b in ctl.BUDGETS
+                },
+            }
+        )
+
+    stats = [(s["publie"]["ca_eur"], s["controles"]["statistique"]) for s in evalues.values()]
+    justes = [
+        (ca / c["prevu_ca"], *(x / c["prevu_ca"] for x in c["intervalles_ca"][str(ctl.BUDGET)]))
+        for ca, c in stats
+        if "prevu_ca" in c
+    ]
+    ca, bas, haut = np.array(justes).T - 1
     return {
         "periode": [str(DEBUT), str(FIN)],
         "jours_evalues": len(evalues),
         "mois": mois,
-        "horizon": HORIZON,
         "budget_principal": ctl.BUDGET,
-        "fausses_alertes_par_mois": fausses,
-        "causes_fausses_alertes_classiques": dict(causes),
+        "fausses_alertes": fausses,
         "prevision_ca": {
-            "ecart_median": round(float(np.median(np.abs(ca / prevu - 1))), 3),
-            "intervalle_bas_median": round(float(np.median(plancher / prevu - 1)), 3),
-            "intervalle_haut_median": round(float(np.median(plafond / prevu - 1)), 3),
+            "ecart_median": round(float(np.median(np.abs(ca))), 3),
+            "intervalle_bas_median": round(float(np.median(bas)), 3),
+            "intervalle_haut_median": round(float(np.median(haut)), 3),
         },
         "pannes": lignes,
     }
 
 
-def ecrire_tableau(resume: dict) -> None:
-    b = str(ctl.BUDGET)
-    with open(RESULTATS / "detection.csv", "w", newline="", encoding="utf-8") as f:
-        sortie = csv.writer(f, lineterminator="\n")
-        sortie.writerow(
-            ["panne", "tirages", "sans_effet", "ecart_ca", "ecart_export"]
-            + [f"{n}_{m}" for n in NIVEAUX for m in ("jour_meme", "en_7_jours", "delai_median")]
-        )
-        for p in resume["pannes"]:
-            mesures = p["budgets"][b]
-            sortie.writerow(
-                [p["panne"], p["tirages"], p["sans_effet"], p["ecart_ca"], p["ecart_export"]]
-                + [
-                    mesures[n][m]
-                    for n in NIVEAUX
-                    for m in ("jour_meme", "en_7_jours", "delai_median")
-                ]
-            )
-
-
-def evaluer(tirages: int = 100, processus: int = 2) -> tuple[dict, dict, list[dict]]:
+def evaluer(tirages: int = TIRAGES, processus: int = 2) -> tuple[dict, dict, list[dict]]:
     con = ouvrir()
     episodes = tirer_episodes(jours_ouverts(con), tirages)
     con.close()
@@ -282,11 +276,4 @@ def evaluer(tirages: int = 100, processus: int = 2) -> tuple[dict, dict, list[di
         retours = list(pool.map(travailler, paquets))
     sains = retours[0][0]
     joues = [e for _, paquet in retours for e in paquet]
-    assert all(r["statut"] == "vert" for e in joues for r in e["releves"])
-    resume = resumer(sains, joues)
-    RESULTATS.mkdir(exist_ok=True)
-    (RESULTATS / "resume.json").write_text(
-        json.dumps(resume, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
-    )
-    ecrire_tableau(resume)
-    return resume, sains, joues
+    return resumer(sains, joues), sains, joues

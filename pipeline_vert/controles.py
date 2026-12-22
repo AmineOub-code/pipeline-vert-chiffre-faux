@@ -1,4 +1,4 @@
-"""Les trois niveaux de contrôle, lancés après chaque passage du pipeline."""
+"""Les contrôles, lancés après chaque passage du pipeline."""
 
 import datetime as dt
 import math
@@ -8,6 +8,12 @@ import numpy as np
 
 from pipeline_vert.pipeline import SQL
 
+# Trois niveaux de contrôles simples, un fichier SQL chacun.
+SIMPLES = {
+    "classique": "10_controles_classiques",
+    "interne": "11_comparaisons_internes",
+    "source": "12_total_de_la_source",
+}
 PUBLIES = ["ca_eur", "commandes", "panier_eur", "part_export"]
 SURVEILLES = ["ca_eur", "ca_export_eur", "indice_prix", "derniere_heure"]
 EN_LOG = np.array([True, True, True, False])
@@ -37,8 +43,8 @@ def calibrer_bornes(con: duckdb.DuckDBPyConnection) -> None:
 
 def controles_sql(con: duckdb.DuckDBPyConnection, niveau: str) -> dict[str, str]:
     """Renvoie les contrôles en échec : {nom: détail}. Le jour est celui de `executer`."""
-    lignes = con.execute(SQL[niveau]).fetchall()
-    return {nom: detail for nom, ok, detail in lignes if not ok}
+    lignes = con.execute(SQL[SIMPLES[niveau]]).fetchall()
+    return {nom: detail for nom, ok, detail in lignes if ok is not True}
 
 
 def transformer(valeurs: np.ndarray) -> np.ndarray:
@@ -56,64 +62,69 @@ def controle_statistique(con: duckdb.DuckDBPyConnection, jour: dt.date) -> dict:
 
     Chaque écart est divisé par l'écart habituel de l'indicateur. Le seuil est un quantile des
     écarts passés (prédiction conforme) : on choisit un nombre de fausses alertes par mois.
-    Renvoie, par variante, les budgets pour lesquels le jour déclenche une alerte.
+    Un indicateur absent est une alerte : son écart est infini.
+
+    Renvoie, par variante, les budgets pour lesquels le jour déclenche une alerte ; par budget,
+    l'indicateur en cause et l'intervalle attendu pour le CA surveillé seul.
     """
     lignes = con.execute(
         f"""select jour, {", ".join(SURVEILLES)} from indicateurs_jour
-            where jour <= ? and jour in (select jour from manifeste)
+            where jour = $jour or (jour < $jour and jour in (select jour from manifeste))
             order by jour desc limit {SEMAINES * 9}""",
-        [jour],
+        {"jour": jour},
     ).fetchall()
-    if not lignes or lignes[0][0] != jour:  # aucun chiffre pour ce jour : c'est une alerte
-        return {"alertes": {v: list(BUDGETS) for v in VARIANTES}, "pire": "ca_eur"}
-
+    if not lignes or lignes[0][0] != jour:
+        lignes.insert(0, (jour, *[None] * len(SURVEILLES)))
     dates = [ligne[0] for ligne in lignes]
     valeurs = transformer(np.array([ligne[1:] for ligne in lignes], dtype=float))
-    memes = [i for i in range(1, len(dates)) if dates[i].weekday() == jour.weekday()][:SEMAINES]
-    aucune = {"alertes": {v: [] for v in VARIANTES}, "pire": None}
-    if len(memes) < 3:
-        return aucune
-    prevus = np.nanmedian(valeurs[memes], axis=0)
-    residus = np.nan_to_num(valeurs[0] - prevus)
+    absents = np.isnan(valeurs[0])
 
+    memes = [i for i in range(1, len(dates)) if dates[i].weekday() == jour.weekday()][:SEMAINES]
     passe = con.execute(
         f"select residus from residus where jour < ? order by jour desc limit {MEMOIRE[1]}", [jour]
     ).fetchall()
-    con.execute("delete from residus where jour = ?", [jour])
-    con.execute("insert into residus values (?, ?)", [jour, residus.tolist()])
+    if len(memes) >= 3:
+        prevus = np.nanmedian(valeurs[memes], axis=0)
+        residus = np.where(absents, 0.0, np.nan_to_num(valeurs[0] - prevus))
+        con.execute("delete from residus where jour = ?", [jour])
+        con.execute("insert into residus values (?, ?)", [jour, residus.tolist()])
+
     n = len(passe)
-    if n < MEMOIRE[0]:
-        return aucune
+    if len(memes) < 3 or n < MEMOIRE[0]:  # pas assez d'historique pour un seuil
+        alertes = {
+            nom: list(BUDGETS) if any(absents[f].any() for f in familles) else []
+            for nom, familles in VARIANTES.items()
+        }
+        return {"alertes": alertes, "causes": {}, "intervalles_ca": {}}
 
     histoire = np.abs(np.array([r for (r,) in passe]))
     echelle = np.maximum(1.4826 * np.median(histoire, axis=0), PLANCHER)
-    ecarts = np.abs(residus) / echelle
+    ecarts = np.where(absents, np.inf, np.abs(residus) / echelle)
 
     def seuil(famille: list[int], budget: float) -> float:
         anciens = np.sort((histoire[:, famille] / echelle[famille]).max(axis=1))
         rang = math.ceil((n + 1) * (1 - budget / JOURS_PAR_MOIS))
         return float(anciens[min(n, rang) - 1])
 
-    alertes = {
-        nom: [
-            b
-            for b in BUDGETS
-            if any(ecarts[f].max() > seuil(f, b / len(familles)) for f in familles)
-        ]
-        for nom, familles in VARIANTES.items()
-    }
-    demi = seuil([0], BUDGET) * echelle[0]
+    alertes, causes, intervalles = {nom: [] for nom in VARIANTES}, {}, {}
+    for budget in BUDGETS:
+        for nom, familles in VARIANTES.items():
+            franchies = [f for f in familles if ecarts[f].max() > seuil(f, budget / len(familles))]
+            if franchies:
+                alertes[nom].append(budget)
+                if nom == "ca_et_techniques":
+                    famille = franchies[0]
+                    causes[str(budget)] = SURVEILLES[famille[int(np.argmax(ecarts[famille]))]]
+        marge = seuil([0], budget) * echelle[0]
+        intervalles[str(budget)] = [float(np.exp(prevus[0] + signe * marge)) for signe in (-1, 1)]
     return {
         "alertes": alertes,
-        "pire": SURVEILLES[int(np.argmax(ecarts))],
+        "causes": causes,
+        "intervalles_ca": intervalles,
         "prevu_ca": float(np.exp(prevus[0])),
-        "intervalle_ca": [float(np.exp(prevus[0] - demi)), float(np.exp(prevus[0] + demi))],
     }
 
 
 def controler(con: duckdb.DuckDBPyConnection, jour: dt.date) -> dict:
-    return {
-        "classique": controles_sql(con, "10_controles_classiques"),
-        "reconciliation": controles_sql(con, "11_controles_reconciliation"),
-        "statistique": controle_statistique(con, jour),
-    }
+    controles = {niveau: controles_sql(con, niveau) for niveau in SIMPLES}
+    return controles | {"statistique": controle_statistique(con, jour)}

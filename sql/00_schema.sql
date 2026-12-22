@@ -4,7 +4,7 @@ create table brut_ventes (
     quantite integer, prix decimal(12, 3), devise varchar, horodatage timestamp, pays varchar
 );
 
--- Total de contrôle envoyé par la source avec chaque fichier.
+-- Manifeste : le total de contrôle que la source envoie avec chaque fichier.
 create table manifeste (jour date, nb_lignes bigint, montant_gbp decimal(18, 3));
 
 create table ref_pays (pays varchar, zone varchar);

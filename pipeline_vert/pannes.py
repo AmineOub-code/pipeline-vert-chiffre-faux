@@ -26,7 +26,11 @@ def rien(_: np.random.Generator) -> dict:
 
 
 def pays_export(rng: np.random.Generator) -> dict:
-    pays = str(rng.choice(EXPORT))
+    return {"pays": str(rng.choice(EXPORT))}
+
+
+def pays_renomme(rng: np.random.Generator) -> dict:
+    pays = pays_export(rng)["pays"]
     return {"pays": pays, "nouveau": RENOMMES[pays]}
 
 
@@ -44,6 +48,14 @@ class Panne:
     durable: bool  # True : dure jusqu'à ce que quelqu'un la voie ; False : un seul passage
     sql: str
     tirer: Callable[[np.random.Generator], dict] = rien
+    reglage: str = ""  # phrase affichée dans la démo ; « perdu » = 1 - part gardée
+
+    def decrire(self, parametres: dict) -> str:
+        """Dit en français ce que le tirage a donné."""
+        valeurs = dict(parametres)
+        if "part" in valeurs:
+            valeurs["perdu"] = 1 - valeurs["part"]
+        return self.reglage.format(**valeurs).replace("%", " %")
 
 
 # Sous-ensemble de factures, stable pour une graine donnée.
@@ -68,6 +80,7 @@ PANNES = [
             select * replace ('R' || facture as facture) from extrait
             where facture not like 'C%' and {TIRAGE}""",
         entre("part", 0.05, 0.30),
+        "{part:.0%} des commandes renvoyées",
     ),
     Panne(
         "transfert_coupe",
@@ -79,6 +92,7 @@ PANNES = [
                select *, percent_rank() over (order by horodatage, facture, ligne) as rang from extrait
            ) where rang <= {part}""",
         entre("part", 0.40, 0.95),
+        "{perdu:.0%} des lignes perdues",
     ),
     Panne(
         "extraction_trop_tot",
@@ -88,6 +102,7 @@ PANNES = [
         True,
         "select * from extrait where hour(horodatage) < {heure}",
         lambda rng: {"heure": int(rng.integers(13, 18))},
+        "extraction à {heure} h",
     ),
     Panne(
         "fichier_veille",
@@ -124,6 +139,7 @@ PANNES = [
         True,
         "select * replace (horodatage + interval {decalage} hour as horodatage) from extrait",
         lambda rng: {"decalage": int(rng.integers(7, 10))},
+        "horloge en avance de {decalage} h",
     ),
     Panne(
         "jointure_perte",
@@ -133,7 +149,8 @@ PANNES = [
         True,
         """select * replace (case when pays = '{pays}' then '{nouveau}' else pays end as pays)
            from extrait""",
-        pays_export,
+        pays_renomme,
+        "« {pays} » devient « {nouveau} »",
     ),
     Panne(
         "jointure_multiplie",
@@ -143,6 +160,7 @@ PANNES = [
         True,
         "insert into ref_pays values ('{pays}', 'Zone euro')",
         pays_export,
+        "« {pays} » est en double",
     ),
     Panne(
         "devise_melangee",
@@ -170,6 +188,7 @@ PANNES = [
         True,
         f"select * replace (case when {TIRAGE} then 'United Kingdom' else pays end as pays) from extrait",
         entre("part", 0.20, 1.0),
+        "{part:.0%} des ventes export touchées",
     ),
     Panne(
         "retours_perdus",
@@ -187,6 +206,7 @@ PANNES = [
         False,
         f"select * from extrait where not ({TIRAGE})",
         entre("part", 0.03, 0.15),
+        "{part:.0%} des commandes purgées",
     ),
 ]
 PAR_CODE = {p.code: p for p in PANNES}

@@ -17,4 +17,5 @@ insert into manifeste
 from read_csv(
     getvariable('motif_manifeste'), header = true, auto_detect = false, delim = ',',
     columns = {'jour': 'date', 'nb_lignes': 'bigint', 'montant_gbp': 'decimal(18, 3)'}
-);
+)
+where jour = getvariable('jour');  -- un manifeste d'un autre jour ne compte pas

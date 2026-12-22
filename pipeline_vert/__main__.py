@@ -4,7 +4,7 @@ import argparse
 import time
 
 from pipeline_vert import demo
-from pipeline_vert.evaluation import evaluer
+from pipeline_vert.evaluation import TIRAGES, evaluer
 from pipeline_vert.pipeline import RACINE, deposer, executer, jours_ouverts, ouvrir
 
 
@@ -24,17 +24,22 @@ def construire() -> None:
 def main() -> None:
     analyse = argparse.ArgumentParser(prog="python -m pipeline_vert")
     analyse.add_argument("action", choices=["construire", "evaluer", "demo"])
-    analyse.add_argument("--tirages", type=int, default=100, help="tirages par panne")
+    analyse.add_argument(
+        "--tirages",
+        type=int,
+        default=TIRAGES,
+        help=f"tirages par panne ; autre chose que {TIRAGES} écrit dans resultats-essai/",
+    )
     options = analyse.parse_args()
     if options.action == "construire":
         construire()
     if options.action == "evaluer":
         debut = time.time()
         resume, sains, episodes = evaluer(options.tirages)
-        demo.exporter(resume, sains, episodes)
-        demo.tableau_readme(resume)
-        print(f"{len(episodes)} épisodes en {time.time() - debut:.0f} s, voir resultats/")
-    if options.action in ("evaluer", "demo"):
+        dossier = demo.ecrire(resume, sains, episodes, options.tirages)
+        print(demo.tableau(resume))
+        print(f"{len(episodes)} épisodes en {time.time() - debut:.0f} s, voir {dossier.name}/")
+    if options.action == "demo":
         demo.fabriquer()
 
 
