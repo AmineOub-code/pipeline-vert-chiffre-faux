@@ -1,0 +1,29 @@
+[project]
+name = "pipeline-vert-chiffre-faux"
+version = "1.0.0"
+description = "Quels contrôles attrapent les erreurs qu'un pipeline de données laisse passer sans rien dire ?"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Amine Oubraim" }]
+dependencies = ["duckdb>=1.4", "numpy>=1.26"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["pipeline_vert"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
