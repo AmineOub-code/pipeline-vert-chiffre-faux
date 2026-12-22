@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipeline vert, chiffre faux</title>
+<meta name="description" content="Choisissez une panne silencieuse et voyez quel contrôle l'attrape, et quand.">
+<style>
+:root{color-scheme:light;--fond:#f4f5f3;--carte:#fff;--encre:#191919;--doux:#5c5f5b;--trait:#dcdfda;--grille:#e9ebe7;
+--bleu:#257de0;--bande:#dbe9fa;--rouge:#c62f30;--rouge-f:#fdeaea;--vert:#00701a;--vert-f:#e3f3e5;--ambre:#8a5a00;--ambre-f:#fbf0d9;--choix:#191919;--choix-t:#fff}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--fond:#121312;--carte:#1b1c1b;--encre:#efefef;--doux:#a3a6a2;--trait:#353835;--grille:#282a28;
+--bleu:#338ced;--bande:#1b3350;--rouge:#ff8a8a;--rouge-f:#3d1d1d;--vert:#5fd272;--vert-f:#173320;--ambre:#f0c060;--ambre-f:#3a2d12;--choix:#efefef;--choix-t:#191919}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fond);color:var(--encre);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:28px 16px 56px}
+h1{font-size:clamp(1.7rem,5vw,2.5rem);line-height:1.1;margin:0 0 10px;letter-spacing:-.02em}
+h2{font-size:1.15rem;margin:0 0 10px}
+p{margin:0 0 10px}.doux{color:var(--doux)}.petit{font-size:.86rem}
+.intro{max-width:68ch;margin-bottom:22px}
+section{background:var(--carte);border:1px solid var(--trait);border-radius:10px;padding:18px;margin-bottom:16px}
+label{font-weight:600;display:block;margin-bottom:6px}
+select{width:100%;font:inherit;padding:10px;border-radius:8px;border:1px solid var(--trait);background:var(--carte);color:var(--encre)}
+.explication{margin:12px 0 0;font-size:1.02rem}
+.rang{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:inherit;font-size:.92rem;min-height:40px;padding:6px 13px;border-radius:8px;border:1px solid var(--trait);background:var(--carte);color:var(--encre);cursor:pointer}
+button[aria-pressed=true]{background:var(--choix);color:var(--choix-t);border-color:var(--choix)}
+button:focus-visible,select:focus-visible{outline:3px solid var(--bleu);outline-offset:2px}
+.etat{display:inline-flex;gap:7px;align-items:center;background:var(--vert-f);color:var(--vert);font-weight:600;border-radius:99px;padding:5px 13px;font-size:.92rem}
+.tete{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:14px}
+.tete h2{margin:0}
+.tuiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.tuile{border:1px solid var(--trait);border-radius:8px;padding:11px 12px;min-width:0}
+.tuile b{display:block;font-size:1.4rem;line-height:1.25;letter-spacing:-.01em}
+.tuile .vrai{color:var(--rouge);font-size:.86rem;min-height:2.6em}
+.masque .vrai{visibility:hidden}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{fill:var(--doux);font-size:12px}
+.legende{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.86rem;color:var(--doux);margin-top:6px}
+.legende i{display:inline-block;width:20px;height:0;border-top:2px solid var(--bleu);vertical-align:middle;margin-right:6px}
+.legende i.v{border-top:2px dashed var(--rouge)}.legende i.b{height:10px;border:0;background:var(--bande)}
+.deroule{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{padding:8px 6px;border-bottom:1px solid var(--trait);text-align:center;vertical-align:middle}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+thead th{font-size:.82rem;color:var(--doux);font-weight:600}
+.c{display:inline-block;min-width:30px;padding:3px 7px;border-radius:6px;font-size:.84rem}
+.c1{background:var(--rouge-f);color:var(--rouge);font-weight:700}.c2{background:var(--ambre-f);color:var(--ambre)}.c0{color:var(--doux)}
+.verdict{border-left:4px solid var(--trait);padding:4px 0 4px 12px;margin:14px 0 0}
+.verdict.vu{border-color:var(--vert)}.verdict.rien{border-color:var(--rouge)}
+.barre{position:relative;height:22px;background:var(--grille);border-radius:4px;overflow:hidden;min-width:64px}
+.barre span{position:absolute;inset:0 auto 0 0;background:var(--bande);border-radius:4px}
+.barre em{position:absolute;inset:0;font-style:normal;font-size:.82rem;line-height:22px;color:var(--encre)}
+tr.actif td{background:var(--ambre-f)}
+tbody tr[data-code]{cursor:pointer}
+#bulle{position:fixed;pointer-events:none;background:var(--encre);color:var(--fond);font-size:.82rem;padding:6px 9px;border-radius:6px;opacity:0;z-index:5;white-space:pre-line}
+a{color:var(--bleu)}
+@media(max-width:640px){.tuiles{grid-template-columns:1fr 1fr}section{padding:14px}.court{display:none}th,td{padding:7px 3px;font-size:.84rem}.barre{min-width:36px}#bilan th,#bilan td{padding:7px 2px}#bilan th{font-size:.68rem}#bilan td:first-child{font-size:.8rem;hyphens:auto}.c{min-width:24px;padding:3px 4px}}
+</style>
+</head>
+<body>
+<main>
+<div class="intro">
+<h1>Pipeline vert, chiffre faux</h1>
+<p>Un traitement de données peut finir sans erreur et livrer un chiffre faux. Choisissez une panne : le tableau de bord reste vert. Regardez ensuite quel contrôle la voit, et combien de jours après.</p>
+<p class="doux petit">Ventes réelles d'un grossiste britannique (2009-2011). Pannes simulées. Tout ce qui s'affiche sort de l'évaluation, rien n'est calculé à la main.</p>
+</div>
+
+<section>
+<label for="panne">1. Choisir une panne</label>
+<select id="panne"></select>
+<p class="explication" id="explication"></p>
+<p class="doux petit" id="reglage" style="margin:6px 0 0"></p>
+</section>
+
+<section>
+<div class="tete"><h2 id="titre-tableau">2. Le tableau de bord</h2><span class="etat"><span aria-hidden="true">&#10003;</span>Pipeline terminé sans erreur</span></div>
+<div class="rang" id="jours" role="group" aria-label="Jour affiché"></div>
+<div class="tuiles masque" id="tuiles"></div>
+<div class="rang" style="margin-bottom:10px"><button id="verite" aria-pressed="false">Montrer le vrai chiffre</button></div>
+<p class="petit doux" style="margin:0 0 4px">Chiffre d'affaires par jour ouvert, en euros</p>
+<div id="graphe"></div>
+<div class="legende"><span><i></i>publié</span><span id="leg-vrai" hidden><i class="v"></i>vrai</span><span id="leg-bande"><i class="b"></i>intervalle attendu par la statistique</span></div>
+</section>
+
+<section>
+<h2>3. Qui l'a vu ?</h2>
+<div class="rang" style="margin-bottom:12px"><span class="petit doux" id="lib-budget">Fausses alertes acceptées pour la statistique, par mois :</span><span class="rang" id="budgets" role="group" aria-labelledby="lib-budget"></span></div>
+<div class="deroule"><table id="grille"></table></div>
+<p class="petit doux" style="margin:10px 0 0"><span class="c c1">!</span> alerte due à la panne &nbsp; <span class="c c2">~</span> alerte qui aurait eu lieu sans la panne &nbsp; <span class="c c0">·</span> silence</p>
+<div class="verdict" id="verdict"></div>
+</section>
+
+<section>
+<h2>4. Les quinze pannes, sur <span id="nb-tirages"></span> tirages chacune</h2>
+<p class="petit doux" id="phrase"></p>
+<div class="deroule"><table id="bilan"></table></div>
+<p class="petit doux" id="fausses" style="margin:12px 0 0"></p>
+</section>
+
+<p class="petit doux">Données : D. Chen, <a href="https://doi.org/10.24432/C5CG6D">Online Retail II</a>, UCI, CC BY 4.0 ; taux de change de la BCE. Les totaux de contrôle et les pannes sont simulés. Code et méthode : <a href="https://github.com/AmineOub-code/pipeline-vert-chiffre-faux">dépôt GitHub</a>.</p>
+</main>
+<div id="bulle"></div>
+<script>
+const D=/*DONNEES*/null;
+const NIV=[["classique","Tests classiques","Classiques"],["reconciliation","Réconciliation avec la source","Réconcil."],["statistique_ca","Statistique, CA seul","Stat. CA"],["statistique","Statistique, CA et 3 indicateurs techniques","Stat. +3"]];
+const PIRE={ca_eur:"le chiffre d'affaires",ca_export_eur:"le CA export",indice_prix:"l'indice de prix",derniere_heure:"l'heure de la dernière commande"};
+const PARAM={part:v=>`part concernée : ${pc(v)}`,heure:v=>`extraction à ${v} h`,decalage:v=>`décalage de ${v} h`,pays:v=>`pays : ${v}`,nouveau:v=>`devenu « ${v} »`};
+const $=id=>document.getElementById(id);
+const nf=new Intl.NumberFormat("fr-FR",{maximumFractionDigits:0});
+const pc=(v,d=0)=>new Intl.NumberFormat("fr-FR",{style:"percent",maximumFractionDigits:d}).format(v);
+const signe=(v,d=1)=>(v>=0?"+":"−")+pc(Math.abs(v),d);
+const jourFr=(s,o={day:"numeric",month:"long",year:"numeric"})=>new Date(s+"T12:00").toLocaleDateString("fr-FR",o);
+const E={i:0,j:0,b:Object.keys(D.resume.fausses_alertes_par_mois).find(b=>+b===D.resume.budget_principal),vrai:false};
+
+function tuile(nom,pub,vrai,fmt,points){
+  let t="exact";
+  if(pub==null)t="aucune donnée publiée ; vrai : "+fmt(vrai);
+  else if(points&&Math.abs(pub-vrai)<5e-4)t="exact à 0,1 point près";
+  else if(Math.abs(pub-vrai)>1e-9){const e=points?((pub-vrai)*100).toLocaleString("fr-FR",{maximumFractionDigits:1,signDisplay:"always"})+" points":signe(pub/vrai-1,Math.abs(pub/vrai-1)<.01?2:0);t=`vrai : ${fmt(vrai)} (${e})`}
+  return `<div class="tuile"><span class="petit doux">${nom}</span><b>${pub==null?"—":fmt(pub)}</b><span class="vrai" ${t.startsWith("exact")?'style="color:var(--doux)"':""}>${t}</span></div>`;
+}
+function graphe(p,s){
+  const L=Math.min(980,$("graphe").clientWidth||980),H=L<560?210:250,g=48,b=24,h=10,S=p.serie;
+  const bande=s.intervalle.length?s.intervalle:null;
+  const max=Math.max(...S.map(r=>Math.max(r[1],E.vrai?r[2]:0)),bande?bande[1]:0)*1.04;
+  const x=i=>g+i*(L-g-10)/(S.length-1),y=v=>H-b-Math.max(0,v)/max*(H-b-h);
+  const pas=[1e3,2e3,5e3,1e4,2e4,5e4,1e5,1e6,2e6,5e6,1e7].find(u=>max/u<=5)||1e7;
+  let o="";
+  for(let v=0;v<=max;v+=pas)o+=`<line x1="${g}" x2="${L-10}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grille)"/><text x="${g-6}" y="${y(v)+4}" text-anchor="end">${v>=1e6?(v/1e6).toLocaleString("fr-FR")+" M":nf.format(v/1e3)+" k"}</text>`;
+  const k=S.findIndex(r=>r[0]==s.jour);
+  if(bande){const haut=bande[1],w=Math.max(8,(L-g)/S.length*.8);o+=`<rect x="${x(k)-w/2}" width="${w}" y="${y(haut)}" height="${Math.max(2,y(bande[0])-y(haut))}" fill="var(--bande)"/>`}
+  const trace=c=>S.map((r,i)=>(i?"L":"M")+x(i).toFixed(1)+" "+y(r[c]).toFixed(1)).join("");
+  if(E.vrai)o+=`<path d="${trace(2)}" fill="none" stroke="var(--rouge)" stroke-width="2" stroke-dasharray="4 4"/>`;
+  o+=`<path d="${trace(1)}" fill="none" stroke="var(--bleu)" stroke-width="2" stroke-linejoin="round"/>`;
+  if(E.vrai)o+=`<circle cx="${x(k)}" cy="${y(S[k][2])}" r="4.5" fill="var(--rouge)" stroke="var(--carte)" stroke-width="2"/>`;
+  o+=`<circle cx="${x(k)}" cy="${y(S[k][1])}" r="5" fill="var(--bleu)" stroke="var(--carte)" stroke-width="2"/>`;
+  [0,k].forEach(i=>{o+=`<text x="${x(i)}" y="${H-6}" text-anchor="${i?(i>S.length-5?"end":"middle"):"start"}">${jourFr(S[i][0],{day:"numeric",month:"short",year:"2-digit"})}</text>`});
+  $("graphe").innerHTML=`<svg viewBox="0 0 ${L} ${H}" role="img" aria-label="Chiffre d'affaires publié par jour">${o}</svg>`;
+  const svg=$("graphe").firstChild,bu=$("bulle");
+  svg.onpointermove=e=>{const r=svg.getBoundingClientRect(),i=Math.max(0,Math.min(S.length-1,Math.round(((e.clientX-r.left)*L/r.width-g)/((L-g-10)/(S.length-1)))));
+    bu.textContent=`${jourFr(S[i][0])}\npublié : ${nf.format(S[i][1])} €`+(E.vrai?`\nvrai : ${nf.format(S[i][2])} €`:"");bu.style.opacity=1;bu.style.left=Math.min(e.clientX+12,innerWidth-190)+"px";bu.style.top=e.clientY+14+"px"};
+  svg.onpointerleave=()=>bu.style.opacity=0;
+}
+function grille(p){
+  const S=p.suivis;
+  $("grille").innerHTML=`<thead><tr><th>Contrôle</th>${S.map((s,i)=>`<th>${p.code=="reprise_purgee"?"reprise":i?"j+"+i:"jour même"}</th>`).join("")}</tr></thead><tbody>`+
+    NIV.map(([n,t])=>`<tr><td>${t}</td>${S.map(s=>{const e=s.etats[E.b][n];return `<td><span class="c c${e}" aria-label="${["silence","alerte due à la panne","alerte sans rapport"][e]}">${["·","!","~"][e]}</span></td>`}).join("")}</tr>`).join("")+"</tbody>";
+  const vus=[];
+  NIV.forEach(([n,t])=>{const k=S.findIndex(s=>s.etats[E.b][n]==1);if(k<0)return;
+    const s=S[k];let d;
+    if(n[0]=="s")d=n=="statistique"&&s.pire!="ca_eur"?`${PIRE[s.pire]} sort de sa plage habituelle`:"le chiffre d'affaires sort de sa plage habituelle";
+    else{const avant=Object.entries(s[n]);d=avant.map(([a,b])=>`${a} (${b})`).join(" ; ")}
+    vus.push(`<p><b>${t}</b>, ${k?`${k} jour${k>1?"s":""} ouvert${k>1?"s":""} après`:"le jour même"} : ${d}.</p>`)});
+  const v=$("verdict");v.className="verdict "+(vus.length?"vu":"rien");
+  v.innerHTML=vus.length?vus.join(""):"<p><b>Personne ne l'a vu.</b> Les quatre contrôles restent silencieux : le chiffre faux part chez le client.</p>";
+}
+function bilan(){
+  const R=D.resume,c=v=>`<div class="barre" title="${pc(v,1)}"><span style="width:${v*100}%"></span><em>${pc(v)}</em></div>`;
+  $("bilan").innerHTML=`<thead><tr><th>Panne</th><th class="court">Erreur médiane sur le CA</th>${NIV.map(n=>`<th>${n[2]}</th>`).join("")}<th>Ensemble</th></tr></thead><tbody>`+
+    R.pannes.map((p,i)=>{const m=p.budgets[E.b];return `<tr data-code="${i}" class="${i==E.i?"actif":""}"><td>${D.pannes[i].titre}</td><td class="court">${p.panne=="pays_par_defaut"?"0 %, export faux":signe(p.ecart_ca,Math.abs(p.ecart_ca)<.01?2:0)}</td>${NIV.map(n=>`<td>${c(m[n[0]].en_7_jours)}</td>`).join("")}<td>${c(m.ensemble.en_7_jours)}</td></tr>`}).join("")+"</tbody>";
+  $("bilan").querySelectorAll("tr[data-code]").forEach(t=>t.onclick=()=>{E.i=+t.dataset.code;E.j=0;$("panne").value=E.i;tout();$("panne").scrollIntoView({behavior:"smooth",block:"center"})});
+  const f=R.fausses_alertes_par_mois[E.b],n=v=>v.toLocaleString("fr-FR");
+  $("fausses").textContent=`Fausses alertes mesurées par mois sur ${R.jours_evalues} jours sans panne : tests classiques ${n(f.classique)}, réconciliation ${n(f.reconciliation)}, statistique sur le CA seul ${n(f.statistique_ca)}, statistique avec 3 indicateurs techniques ${n(f.statistique)}. La réconciliation est à zéro parce que les totaux de contrôle sont simulés et parfaits.`;
+}
+function tout(){
+  const p=D.pannes[E.i],s=p.suivis[E.j];
+  $("explication").textContent=p.explication;
+  const r=Object.entries(p.parametres).map(([k,v])=>PARAM[k]?PARAM[k](v):"").filter(Boolean).join(", ");
+  $("reglage").textContent=`Origine : ${p.etage}. ${p.durable?"Dure tant que personne ne la voit.":"Un seul passage."} ${r?"Tirage affiché : "+r+". ":""}C'est l'épisode médian de l'évaluation, pas le plus voyant.`;
+  $("titre-tableau").textContent=`2. Le tableau de bord du ${jourFr(s.jour)}`;
+  $("jours").innerHTML=p.suivis.length>1?p.suivis.map((_,i)=>`<button aria-pressed="${i==E.j}" data-j="${i}">${i?"j+"+i:"jour même"}</button>`).join(""):"";
+  $("jours").querySelectorAll("button").forEach(b=>b.onclick=()=>{E.j=+b.dataset.j;tout()});
+  const a=s.publie||[],v=s.vrai,eu=x=>nf.format(x)+" €";
+  $("tuiles").innerHTML=tuile("Chiffre d'affaires",a[0],v[0],eu)+tuile("Commandes",a[1],v[1],x=>nf.format(x))+tuile("Panier moyen",a[2],v[2],eu)+tuile("Part de l'export",a[3],v[3],x=>pc(x,1),true);
+  $("tuiles").classList.toggle("masque",!E.vrai);$("leg-vrai").hidden=!E.vrai;$("leg-bande").hidden=!s.intervalle.length;
+  $("verite").setAttribute("aria-pressed",E.vrai);$("verite").textContent=E.vrai?"Cacher le vrai chiffre":"Montrer le vrai chiffre";
+  $("budgets").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.b==E.b));
+  graphe(p,s);grille(p);bilan();
+}
+$("panne").innerHTML=D.pannes.map((p,i)=>`<option value="${i}">${p.titre}</option>`).join("");
+$("panne").onchange=e=>{E.i=+e.target.value;E.j=0;tout()};
+$("verite").onclick=()=>{E.vrai=!E.vrai;tout()};
+$("budgets").innerHTML=Object.keys(D.resume.fausses_alertes_par_mois).map(b=>`<button data-b="${b}">${(+b).toLocaleString("fr-FR")}</button>`).join("");
+$("budgets").querySelectorAll("button").forEach(b=>b.onclick=()=>{E.b=b.dataset.b;tout()});
+$("nb-tirages").textContent=Math.max(...D.resume.pannes.map(p=>p.tirages));
+$("phrase").textContent=`Part des épisodes vus en ${D.resume.horizon} jours ouverts au plus (le jour même pour les pannes d'un seul passage). Jours de départ tirés entre juillet 2010 et novembre 2011. Touchez une ligne pour l'afficher.`;
+let t;addEventListener("resize",()=>{clearTimeout(t);t=setTimeout(tout,150)});
+tout();
+</script>
+</body>
+</html>
