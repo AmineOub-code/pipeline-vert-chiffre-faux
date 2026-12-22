@@ -34,6 +34,10 @@ Quatre fichiers SQL dans [`sql/`](sql), exécutés par DuckDB. Chaque jour est e
 
 Part des pannes vues en 7 jours ouverts au plus, sur 100 tirages par panne (jour de départ et gravité au hasard, de juillet 2010 à novembre 2011). La statistique est réglée pour une fausse alerte par mois.
 
+- **Classiques** : champs non nuls, clé unique, bornes, devise, fraîcheur du taux de change.
+- **Réconciliation** : nombre de lignes et montant comparés au total annoncé par la source, pays absents du référentiel.
+- **Statistique** : écart à la médiane des huit derniers mêmes jours de semaine, sur le CA seul, puis sur le CA et trois indicateurs (CA export, indice de prix, heure de la dernière commande).
+
 <!-- tableau -->
 | Panne | Erreur médiane sur le CA | Classiques | Réconciliation | Statistique, CA seul | Statistique, CA + 3 | Délai médian, ensemble |
 |---|--:|--:|--:|--:|--:|--:|
@@ -55,7 +59,7 @@ Part des pannes vues en 7 jours ouverts au plus, sur 100 tirages par panne (jour
 | **Fausses alertes par mois** | | 0,06 | 0,00 | 0,94 | 1,29 | |
 <!-- /tableau -->
 
-Une alerte ne compte que si le même jour, sans la panne, le contrôle ne disait rien. Les tirages où la panne n'a changé aucun chiffre (le pays renommé n'a rien commandé de la semaine) sont exclus et comptés (il en reste 89 à 100 par panne) dans [`resultats/detection.csv`](resultats/detection.csv). Intervalles de confiance et autres réglages : [`resultats/resume.json`](resultats/resume.json).
+« Non détectée » : vue moins de 5 fois sur 100. Une alerte ne compte que si le même jour, sans la panne, le contrôle ne disait rien. Les tirages où la panne n'a changé aucun chiffre (le pays renommé n'a rien commandé de la semaine) sont exclus et comptés (il en reste 89 à 100 par panne) dans [`resultats/detection.csv`](resultats/detection.csv). Intervalles de confiance et autres réglages : [`resultats/resume.json`](resultats/resume.json).
 
 Ce que j'en retiens :
 
@@ -72,7 +76,7 @@ Réel : 1 044 848 lignes de ventes d'un grossiste britannique ([UCI Online Retai
 
 - **Zéro fausse alerte en réconciliation est trop beau.** Mes totaux de contrôle sont parfaits. Dans une entreprise, des corrections tardives créent des écarts normaux et il faut une tolérance.
 - **Une petite entreprise.** Environ 65 commandes par jour, donc beaucoup de bruit. Avec de gros volumes, la statistique ferait sans doute mieux ; je ne l'ai pas mesuré.
-- **J'ai écrit les pannes et les contrôles.** J'ai choisi l'indice de prix et l'heure de la dernière commande en sachant ce que je cherchais. Une panne imprévue serait moins bien vue. La mise au point a utilisé d'autres tirages que la mesure.
+- **J'ai écrit les pannes et les contrôles.** J'ai choisi l'indice de prix et l'heure de la dernière commande en sachant ce que je cherchais. Une panne imprévue serait moins bien vue. La mise au point a utilisé d'autres tirages que la mesure, mais les mêmes ventes.
 - **La statistique s'habitue.** Une erreur qui dure entre dans l'historique et relève le seuil : l'alerte peut s'éteindre après deux jours alors que le chiffre reste faux.
 - Un jour sans aucun fichier n'est pas étudié : ce cas n'est pas silencieux si l'on surveille l'arrivée des fichiers.
 
