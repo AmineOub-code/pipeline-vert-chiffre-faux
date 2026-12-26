@@ -7,6 +7,8 @@ Ce projet provoque 15 pannes silencieuses et mesure quels contrôles les voient,
 
 **Démo** : [à essayer en ligne](https://ao-qbykf8letw.vercel.app/#projet-pipeline), ou `demo/index.html`, un seul fichier à ouvrir dans un navigateur.
 
+**En bref** : les contrôles simples voient 8 pannes sur 15 à chaque fois, presque sans fausse alerte. [Ce que je ferais en entreprise](#ce-que-je-ferais-en-entreprise) tient en quatre points.
+
 Ce n'est pas un cas d'école : le jeu de données public utilisé ici contient lui-même la première panne. Ses deux onglets se recouvrent du 1er au 9 décembre 2010. Les additionner sans regarder compte 22 523 lignes deux fois, soit 377 488 £ de trop.
 
 ## Installer et lancer
